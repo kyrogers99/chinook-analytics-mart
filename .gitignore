@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/*.sqlite
+data/mart/*.parquet
+powerbi_export/
+*.pbix
+portfolio_assets/*.png
