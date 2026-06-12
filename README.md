@@ -36,6 +36,18 @@ streamlit run streamlit_app.py
 - `scripts/build_mart.py` — SQL → pandas → validated mart tables.
 - `streamlit_app.py` — executive-style dashboard with filters.
 
+## Static portfolio dashboard (no install)
+
+Open in any browser (good for LinkedIn screenshots):
+
+`portfolio_assets/executive_dashboard.html`
+
+Regenerate:
+
+```powershell
+python scripts\generate_portfolio_assets.py
+```
+
 ## Power BI (portfolio)
 
 Export CSV for Power BI Desktop:
