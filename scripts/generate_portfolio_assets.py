@@ -53,8 +53,18 @@ def figures(df: pd.DataFrame) -> dict[str, go.Figure]:
         y="line_revenue",
         title="Revenue by country (top 12)",
         color_discrete_sequence=["#2563eb"],
+        labels={"country": "Country", "line_revenue": "Revenue"},
     )
-    fig_country.update_layout(margin=dict(l=40, r=16, t=44, b=72), height=280)
+    fig_country.update_traces(
+        hovertemplate="<b>%{x}</b><br>Revenue: $%{y:,.2f}<extra></extra>",
+    )
+    fig_country.update_layout(
+        margin=dict(l=40, r=16, t=44, b=72),
+        height=280,
+        xaxis_title="",
+        yaxis_title="Revenue ($)",
+        hoverlabel=dict(bgcolor="white", font_size=13),
+    )
 
     df = df.copy()
     df["_month"] = df["invoice_date"].dt.to_period("M").dt.to_timestamp()
@@ -67,12 +77,17 @@ def figures(df: pd.DataFrame) -> dict[str, go.Figure]:
             mode="lines+markers",
             line=dict(color="#2563eb", width=2.5),
             name="Revenue",
+            hovertemplate="<b>%{x|%b %Y}</b><br>Revenue: $%{y:,.2f}<extra></extra>",
         )
     )
     fig_trend.update_layout(
         title="Revenue over time (monthly)",
         margin=dict(l=40, r=16, t=44, b=36),
         height=260,
+        xaxis_title="",
+        yaxis_title="Revenue ($)",
+        hoverlabel=dict(bgcolor="white", font_size=13),
+        hovermode="x unified",
     )
 
     by_genre = (
@@ -88,8 +103,18 @@ def figures(df: pd.DataFrame) -> dict[str, go.Figure]:
         orientation="h",
         title="Top genres by revenue",
         color_discrete_sequence=["#2563eb"],
+        labels={"genre_name": "Genre", "line_revenue": "Revenue"},
     )
-    fig_genre.update_layout(margin=dict(l=100, r=16, t=44, b=36), height=280)
+    fig_genre.update_traces(
+        hovertemplate="<b>%{y}</b><br>Revenue: $%{x:,.2f}<extra></extra>",
+    )
+    fig_genre.update_layout(
+        margin=dict(l=100, r=16, t=44, b=36),
+        height=280,
+        xaxis_title="Revenue ($)",
+        yaxis_title="",
+        hoverlabel=dict(bgcolor="white", font_size=13),
+    )
 
     return {"country": fig_country, "trend": fig_trend, "genre": fig_genre}
 
